@@ -1,0 +1,20 @@
+{
+  "titleTop": "一个小想法",
+  "titleAccent": "整理成",
+  "titleRest": "清楚讲解",
+  "subtitle": "从一句问题出发，让内容一步步成形",
+  "centerTitle": "表达流程",
+  "centerLabel": "主线",
+  "steps": [
+    {"heading": "定下问题", "icon": "idea"},
+    {"heading": "查找线索", "icon": "sources"},
+    {"heading": "筛选重点", "icon": "filter"},
+    {"heading": "组织表达", "icon": "make"},
+    {"heading": "发布分享", "icon": "share"}
+  ],
+  "footerLines": [
+    "适合：课堂、小组、知识笔记",
+    "把重点讲清楚，让分享更轻松！"
+  ],
+  "seed": 41
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>清爽学习卡 · HTML Canvas 示例</title>
+<style>
+  html, body { width: 900px; height: 1200px; margin: 0; overflow: hidden; }
+  canvas { display: block; width: 900px; height: 1200px; }
+</style>
+<canvas id="art" width="900" height="1200"></canvas>
+<script>
+  const c = document.querySelector('#art'), g = c.getContext('2d');
+  const ink = '#111512', paper = '#FEFEFC';
+  const colors = ['#DCEFF9', '#FFF1C1', '#DDF3E4', '#F8E0E6'];
+  let seed = 31;
+  function rnd() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  function line(x1, y1, x2, y2, width = 3) {
+    g.strokeStyle = ink; g.lineWidth = width; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x1, y1);
+    g.quadraticCurveTo((x1 + x2) / 2 + (rnd() - .5) * 4,
+      (y1 + y2) / 2 + (rnd() - .5) * 4, x2, y2); g.stroke();
+  }
+  function rounded(x, y, w, h, r) {
+    g.beginPath(); g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+    g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
+  }
+  function text(value, x, y, size, bold = false) {
+    g.fillStyle = ink; g.textAlign = 'center';
+    g.font = `${bold ? 'bold ' : ''}${size}px YouYuan, "Microsoft YaHei", sans-serif`;
+    g.fillText(value, x, y);
+  }
+  g.fillStyle = paper; g.fillRect(0, 0, 900, 1200);
+  for (let i = 0; i < 190; i++) {
+    g.fillStyle = '#EEECE5'; g.globalAlpha = .25;
+    g.beginPath(); g.arc(rnd() * 900, rnd() * 1200, .3 + rnd(), 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 1;
+  // Large loose speech-bubble header.
+  g.strokeStyle = ink; g.lineWidth = 5;
+  rounded(126, 47, 648, 227, 68); g.stroke();
+  g.fillStyle = paper; g.fillRect(290, 250, 315, 36);
+  text('把想法画出来', 450, 163, 95, true);
+  g.fillStyle = '#ECEFED'; g.fillRect(326, 211, 248, 52);
+  text('一步一步讲清楚', 450, 251, 44);
+  const cards = [
+    ['确定主题', '只保留一个重点'],
+    ['搜集线索', '找到有用的信息'],
+    ['画出关系', '用图标连接概念'],
+    ['检查表达', '让读者一眼看懂']
+  ];
+  cards.forEach(([head, body], i) => {
+    const x = i % 2 ? 480 : 70, y = i < 2 ? 385 : 780;
+    g.strokeStyle = ink; g.lineWidth = 3.5;
+    rounded(x, y, 350, 300, 25); g.stroke();
+    g.fillStyle = colors[i]; g.fillRect(x + 39, y + 102, 272, 62);
+    text(head, x + 175, y + 155, 55, true);
+    text('• ' + body, x + 175, y + 240, 34);
+    // Small code-drawn icon; no image asset.
+    g.fillStyle = colors[i]; g.strokeStyle = ink; g.lineWidth = 3;
+    g.beginPath(); g.arc(x + 175, y + 43, 44, 0, Math.PI * 2); g.fill(); g.stroke();
+    text(['✓', '?', '→', '↗'][i], x + 175, y + 63, 56, true);
+  });
+  for (let i = 0; i < 30; i++) {
+    const x = 25 + rnd() * 850, y = 300 + rnd() * 835;
+    if (x > 62 && x < 837 && ((y > 380 && y < 690) || (y > 775 && y < 1090))) continue;
+    g.fillStyle = colors[i % 4];
+    g.beginPath(); g.arc(x, y, 3 + rnd() * 6, 0, Math.PI * 2); g.fill();
+  }
+  text('从代码绘制，到清晰表达', 450, 1165, 36);
+  window.__HAND_DRAWN_READY__ = true;
+</script>
+</html>

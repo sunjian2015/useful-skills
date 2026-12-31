@@ -1,0 +1,13 @@
+{
+  "mode": "清爽学习卡",
+  "title": "学习方法",
+  "subtitle": "清楚又轻松",
+  "cards": [
+    {"heading": "拆解目标", "icon": "calendar", "lines": ["先写一句目标", "安排可行时间"]},
+    {"heading": "主动探索", "icon": "brain", "lines": ["多问为什么", "试着自己讲述"]},
+    {"heading": "定期回看", "icon": "review", "lines": ["隔几天回看", "用小测查遗漏"]},
+    {"heading": "劳逸结合", "icon": "rest", "lines": ["休息也重要", "留出放空时刻"]}
+  ],
+  "footer": "小步坚持，慢慢进步",
+  "seed": 17
+}

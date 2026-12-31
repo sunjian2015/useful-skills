@@ -1,0 +1,32 @@
+{
+  "mode": "简笔对照图",
+  "title": "从忙乱到清晰协作",
+  "panels": [
+    {
+      "heading": "临时救火",
+      "motif": "handoff",
+      "speech": "等等，我再找找！",
+      "steps": ["靠记忆传话", "遗漏后再补"],
+      "caption": "一件事追着一个人跑",
+      "note": "瓶颈：消息散落，容易漏项"
+    },
+    {
+      "heading": "有序协作",
+      "motif": "orbit",
+      "nodes": ["计划", "资料", "提醒", "反馈", "复盘"],
+      "caption": "让信息围绕任务流动",
+      "note": "关键：及时记录，明确下一步"
+    }
+  ],
+  "takeawayLines": [
+    [
+      {"text": "把零散信息", "highlight": "yellow"},
+      {"text": "放进共同流程，"}
+    ],
+    [
+      {"text": "让人专注判断，", "highlight": "pink"},
+      {"text": "而不是反复找答案。"}
+    ]
+  ],
+  "seed": 23
+}
